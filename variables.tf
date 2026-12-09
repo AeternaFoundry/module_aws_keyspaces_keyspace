@@ -10,6 +10,9 @@ Optional:
     - replication_specification (block):
         - region_list (optional)
         - replication_strategy (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -20,6 +23,10 @@ EOT
     replication_specification = optional(object({
       region_list          = optional(set(string))
       replication_strategy = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
     }))
   }))
   # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).

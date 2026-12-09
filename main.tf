@@ -13,5 +13,13 @@ resource "aws_keyspaces_keyspace" "keyspaces_keyspaces" {
       replication_strategy = replication_specification.value.replication_strategy
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
